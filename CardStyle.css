@@ -1,0 +1,130 @@
+@import url("https://fonts.cdnfonts.com/css/google-sans");
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Product Sans",sans-serif;
+  line-height: 1.4;
+  background-color: black;
+  color: white;
+}
+
+.card_cantainer{
+  perspective: 1000px;
+  margin: 100px auto;
+  height: 250px;
+  width: 350px;
+}
+
+.card{
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease-in-out;
+  transform-style: preserve-3d;
+}
+
+.card_cantainer:hover .card{
+  transform: rotateY(180deg);
+}
+
+.front_card,
+.back_card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.front_card{
+  background-color: white;
+  padding: 20px;
+}
+
+.front_card img{
+  max-width: 80%;
+  height: 75px;
+  width: 200px;
+  margin: 65px auto;
+  display: block;
+}
+
+.back_card{
+  position: relative;
+  padding: 2px;
+  border-radius: 15px;
+  background: linear-gradient(90deg, #833ab4, #fd1d1d, #fcb045, #833ab4);
+  transform: rotateY(180deg);
+  animation: flow-border 3s linear infinite;
+}
+
+.back_card_content{
+  background-color: #000000;
+  color: #ffffff;
+  border-radius: 13px;
+  padding: 16px 20px 12px 20px;
+  height: 100%;
+  text-align: left;
+  overflow-y: auto;
+}
+
+.name{
+  font-size: 24px;
+  text-decoration: uppercase;
+  font-weight: 300;
+  letter-spacing: 2px;
+  color: #0047d4;
+  margin-bottom: 8px;
+}
+
+.tagline{
+  font-size: 20px;
+  font-weight: 700;
+  margin: 8px, 0;
+}
+
+.description{
+  font-size: 0.85rem;
+  color: #d8cccc;
+  margin-bottom: 10px;
+}
+
+strong{
+  color: #6effec;
+  text-transform: capitalize;
+}
+
+.btn{
+  padding: 6px 12px;
+  border: 1px solod #4caf50;
+  background-color: #00ffff;
+  color: rgb(0, 0, 0);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 10px;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 5px;
+}
+
+.btn:hover{
+  background-color: #004382;
+  color: white;
+  border-color: #43a047;
+}
+@keyframes flow-border {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
